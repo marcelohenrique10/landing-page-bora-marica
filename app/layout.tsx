@@ -1,15 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Red_Hat_Display, Red_Hat_Text } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
+import { Header } from "@/sections/header";
 import { siteConfig } from "@/lib/site";
 
-const inter = Inter({
+const display = Red_Hat_Display({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-  variable: "--font-inter",
+  weight: ["700", "800", "900"],
+  variable: "--font-display",
 });
+
+const text = Red_Hat_Text({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-text",
+});
+
+// Aplica o tema antes da primeira pintura, para a tela não piscar.
+const themeScript = `try{var t=localStorage.getItem("theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}`;
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -24,7 +33,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "Bora Maricá | Mobilidade inteligente em Maricá",
+    default: "Bora Maricá | Aplicativo de corridas em Maricá",
     template: "%s | Bora Maricá",
   },
   description: siteConfig.description,
@@ -37,11 +46,11 @@ export const metadata: Metadata = {
   },
   keywords: [
     "Bora Maricá",
-    "mobilidade urbana",
+    "aplicativo de corrida em Maricá",
+    "motorista em Maricá",
+    "carro por aplicativo Maricá",
+    "transporte executivo Maricá",
     "Maricá RJ",
-    "transporte público",
-    "rotas em tempo real",
-    "aplicativo de mobilidade",
   ],
   authors: [{ name: "Bora Maricá" }],
   creator: "Bora Maricá",
@@ -60,22 +69,22 @@ export const metadata: Metadata = {
     locale: siteConfig.locale,
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: "Bora Maricá | Mobilidade inteligente em Maricá",
+    title: "Bora Maricá | Aplicativo de corridas em Maricá",
     description: siteConfig.description,
     images: [
       {
-        url: "/images/og-bora-marica.svg",
+        url: "/images/og-bora-marica.jpg",
         width: 1200,
         height: 630,
-        alt: "Bora Maricá - plataforma de mobilidade urbana inteligente",
+        alt: "Logo do Bora Maricá",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bora Maricá | Mobilidade inteligente em Maricá",
+    title: "Bora Maricá | Aplicativo de corridas em Maricá",
     description: siteConfig.description,
-    images: ["/images/og-bora-marica.svg"],
+    images: ["/images/og-bora-marica.jpg"],
   },
   robots: {
     index: true,
@@ -96,7 +105,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
-      <body className={`${inter.variable} antialiased`}>
+      <body className={`${display.variable} ${text.variable} antialiased`}>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <Header />
         {children}
         {process.env.NEXT_PUBLIC_GA_ID ? (
           <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />

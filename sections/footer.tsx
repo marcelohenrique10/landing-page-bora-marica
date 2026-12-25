@@ -1,76 +1,38 @@
-import Image from "next/image";
-import Link from "next/link";
-import { Facebook, Instagram, Linkedin } from "lucide-react";
 import { Container } from "@/components/container";
-import { siteConfig } from "@/lib/site";
+import { Logo } from "@/components/logo";
+import { contact, sides, siteConfig } from "@/lib/site";
+
+const links = [
+  { label: sides.passageiro.label, href: sides.passageiro.path },
+  { label: sides.motorista.label, href: sides.motorista.path },
+  { label: "WhatsApp", href: contact.whatsapp },
+  { label: "Instagram", href: contact.instagram },
+  { label: "Ponto de apoio no mapa", href: contact.maps },
+  { label: "Privacidade", href: siteConfig.privacyUrl },
+];
 
 export function Footer() {
-  const year = new Date().getFullYear();
-
   return (
-    <footer className="border-t border-brand-line bg-white py-10 dark:border-white/10 dark:bg-brand-black">
+    <footer className="relative bg-white py-10 dark:bg-brand-black">
       <Container>
-        <div className="grid gap-8 lg:grid-cols-[1fr_auto_auto] lg:items-start">
-          <div>
-            <Link
-              href="#inicio"
-              className="inline-block"
-            >
-              <Image
-                src="/images/logo-nome.png"
-                alt="Bora Maricá"
-                width={150}
-                height={40}
-                className="h-10 w-auto dark:brightness-0 dark:invert"
-              />
-            </Link>
-            <p className="mt-4 max-w-md leading-7 text-brand-muted dark:text-white/[0.58]">
-              Plataforma de mobilidade urbana inteligente para Maricá, RJ.
-            </p>
-          </div>
-          <nav className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
-            {siteConfig.links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-sm font-medium text-brand-muted transition hover:text-brand-black dark:text-white/[0.58] dark:hover:text-white"
+        <div className="flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
+          <Logo variant="completa" className="h-auto w-56" />
+          <nav aria-label="Rodapé" className="grid grid-cols-2 gap-x-10 gap-y-2">
+            {links.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                {...(item.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="py-1 font-medium text-brand-muted transition hover:text-brand-black dark:text-white/75 dark:hover:text-white"
               >
-                {link.label}
-              </Link>
+                {item.label}
+              </a>
             ))}
           </nav>
-          <div className="flex gap-2">
-            {[
-              { label: "Instagram", icon: Instagram },
-              { label: "Facebook", icon: Facebook },
-              { label: "LinkedIn", icon: Linkedin },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <Link
-                  key={item.label}
-                  href="#"
-                  aria-label={item.label}
-                  title={item.label}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-brand-line text-brand-muted transition hover:border-brand-black/20 hover:text-brand-black dark:border-white/10 dark:text-white/[0.58] dark:hover:text-white"
-                >
-                  <Icon className="h-4 w-4" />
-                </Link>
-              );
-            })}
-          </div>
         </div>
-        <div className="mt-10 flex flex-col gap-4 border-t border-brand-line pt-6 text-sm text-brand-muted dark:border-white/10 dark:text-white/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} Bora Maricá. Todos os direitos reservados.</p>
-          <div className="flex gap-5">
-            <Link href="#" className="transition hover:text-brand-black dark:hover:text-white">
-              Termos de uso
-            </Link>
-            <Link href="#" className="transition hover:text-brand-black dark:hover:text-white">
-              Política de privacidade
-            </Link>
-          </div>
-        </div>
+        <p className="mt-10 border-t border-brand-line pt-6 text-sm text-brand-muted dark:border-white/10 dark:text-white/70">
+          © {new Date().getFullYear()} {siteConfig.company}. Maricá, RJ.
+        </p>
       </Container>
     </footer>
   );

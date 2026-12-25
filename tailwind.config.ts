@@ -13,11 +13,11 @@ const config: Config = {
       colors: {
         brand: {
           blue: "#0057FF",
-          red: "#FF2D2D",
+          red: "#EB1C24",
           black: "#0A0A0A",
           surface: "#F5F7FA",
           line: "#E5E7EB",
-          muted: "#6B7280",
+          muted: "#565D6B",
         },
       },
       boxShadow: {
@@ -29,13 +29,10 @@ const config: Config = {
           "linear-gradient(rgba(10,10,10,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(10,10,10,0.045) 1px, transparent 1px)",
       },
       keyframes: {
-        pulseRoute: {
-          "0%, 100%": { opacity: "0.45", transform: "scale(1)" },
-          "50%": { opacity: "1", transform: "scale(1.04)" },
-        },
+        dash: { to: { strokeDashoffset: "-44" } },
       },
       animation: {
-        "pulse-route": "pulseRoute 3s ease-in-out infinite",
+        dash: "dash 3.2s linear infinite",
       },
     },
   },
