@@ -1,19 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Red_Hat_Display, Red_Hat_Text } from "next/font/google";
+import localFont from "next/font/local";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import { Header } from "@/sections/header";
 import { siteConfig } from "@/lib/site";
 
-const display = Red_Hat_Display({
-  subsets: ["latin"],
-  weight: ["700", "800", "900"],
+// Fontes variáveis guardadas no projeto (Red Hat, licença SIL OFL 1.1), para o
+// build não depender do Google Fonts.
+const display = localFont({
+  src: "./fonts/red-hat-display.woff2",
+  weight: "300 900",
   variable: "--font-display",
 });
 
-const text = Red_Hat_Text({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const text = localFont({
+  src: "./fonts/red-hat-text.woff2",
+  weight: "300 700",
   variable: "--font-text",
 });
 
